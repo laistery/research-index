@@ -46,15 +46,6 @@ What I am working on now, with Grok: I am continuing from that bi-level game and
 
 Grok Bot is my day-to-day workbench and coordination layer. I do not claim that every result was produced by Grok alone. The [short note on this workflow](workflow.md) explains how a main assistant routes work to specialized assistants, how longer research is handed off, and how routine tasks run on a schedule. That working method is part of how I use Grok for research and engineering.
 
-## Engineering
-
-[Specter Scope](https://github.com/laistery/specter-scope) is a shipped desktop project: a see-through, always-on-top costume whose face shows how a local AI gateway is doing. It was built with Kiro, not with Grok. I include it here as a public engineering artifact, not as an example of something built in Grok.
-
-- Repository: https://github.com/laistery/specter-scope
-- Browser demo: https://laistery.github.io/specter-scope/
-- Video: https://www.youtube.com/watch?v=wDUkUENrkrI
-- Contest page: https://devpost.com/software/specter-scope
-
 ## Note
 
 Paper copyrights remain with the publishers. This repository only organizes public citations, a high-level description of ongoing directions, and links to work that is already public.

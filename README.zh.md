@@ -46,15 +46,6 @@ This page is also available in [English](README.md).
 
 Grok Bot 是我日常的工作台和编排层。这并不等于所有结果都由 Grok 单独做完。这份 [工作方式说明](workflow.zh.md) 写的是：主助手怎样把活分给专责助手、较长的研究怎样交接、例行任务怎样按时跑。这套方法本身，就是我用 Grok 做研究和工程的一部分。
 
-## 工程作品
-
-[Specter Scope](https://github.com/laistery/specter-scope) 是已经交付的桌面项目：一个全透明、始终置顶的角色，用表情显示本地 AI 网关的状态。它是用 Kiro 做的，不是用 Grok 做的。放在这里是作为已经公开的工程作品，不是作为「用 Grok 做出来的例子」。
-
-- 仓库：https://github.com/laistery/specter-scope
-- 浏览器演示：https://laistery.github.io/specter-scope/
-- 视频：https://www.youtube.com/watch?v=wDUkUENrkrI
-- 比赛页：https://devpost.com/software/specter-scope
-
 ## 说明
 
 论文版权仍归出版方。这个仓库只整理公开引用、对进行中方向的概括，以及已经公开的链接。

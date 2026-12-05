@@ -83,13 +83,6 @@
       border: 1px solid var(--line); background: #f7f2e9; border-radius: 999px; padding: 7px 12px; font-size: 13px;
     }
     .wb p { margin: 12px 0 0; grid-column: 1 / -1; color: #2c2823; }
-    .proj { display: grid; grid-template-columns: 1fr; gap: 14px; background: #161314; color: #f3efe8; border-radius: 16px; padding: 18px; }
-    .proj img { width: 100%; height: auto; border-radius: 8px; background: #0d0b0c; }
-    .proj-copy h3 { margin: 0 0 8px; font-size: 22px; }
-    .proj-copy p { margin: 0 0 12px; color: #d8d0c6; }
-    .cap { font-size: 12px; color: #b4aaa0; margin: 6px 0 0; }
-    a.btn { display: inline-block; margin-right: 10px; margin-top: 4px; color: #f3efe8; text-decoration: none; border-bottom: 1px solid #8a8078; font-size: 14px; }
-    a.btn:hover { border-bottom-color: #f3efe8; }
     footer { margin-top: 40px; color: var(--muted); font-size: 13px; line-height: 1.5; }
     footer a { color: var(--accent); }
     .hidden { display: none !important; }
@@ -229,8 +222,6 @@
         <span data-lang="zh" class="hidden">研究助手</span>
         <span data-lang="en">Project assistants</span>
         <span data-lang="zh" class="hidden">课题专责助手</span>
-        <span data-lang="en">Hackathon / engineering</span>
-        <span data-lang="zh" class="hidden">黑客松 / 工程</span>
         <span data-lang="en">Misc</span>
         <span data-lang="zh" class="hidden">杂活</span>
         <span data-lang="en">Memory steward</span>
@@ -238,25 +229,6 @@
       </div>
       <p data-lang="en">A main assistant routes work to specialized assistants, so each unpublished project stays in its own thread. Longer investigations go to a research assistant and come back when the next step is due. Grok Bot is the workbench and coordination layer; it does not mean every result was produced by Grok alone. A short note on this method is in the <a href="https://github.com/laistery/research-index/blob/main/workflow.md">repository</a>.</p>
       <p data-lang="zh" class="hidden">主助手把活分给专责助手，尚未发表的课题各走各的线。比较长的研究交给研究助手，做完一段再回来安排下一步。Grok Bot 是工作台和编排层，并不等于所有结果都由 Grok 单独做完。更完整的说明在<a href="https://github.com/laistery/research-index/blob/main/workflow.zh.md">仓库里</a>。</p>
-    </div>
-
-    <h2 data-lang="en">A shipped engineering project</h2>
-    <h2 data-lang="zh" class="hidden">已经交付的工程作品</h2>
-    <div class="proj">
-      <div>
-        <img src="img/small.png" alt="Specter Scope character faces for idle, busy, shaky, storm, stalled, and offline states, each with a quota bar." width="960" height="180">
-        <p class="cap" data-lang="en">Status faces from Specter Scope, a shipped desktop project.</p>
-        <p class="cap hidden" data-lang="zh">Specter Scope 已交付桌面项目中的状态表情。</p>
-      </div>
-      <div class="proj-copy">
-        <h3>Specter Scope</h3>
-        <p data-lang="en">A see-through, always-on-top desktop costume whose face shows how a local AI gateway is doing. It was built with Kiro, not with Grok. I include it here as public engineering work, not as something made in Grok.</p>
-        <p data-lang="zh" class="hidden">一个全透明、始终置顶的桌面角色，用表情显示本地 AI 网关的状态。它是用 Kiro 做的，不是用 Grok 做的。放在这里是作为已经公开的工程作品，不是作为用 Grok 做出来的例子。</p>
-        <a class="btn" href="https://github.com/laistery/specter-scope">GitHub</a>
-        <a class="btn" href="https://laistery.github.io/specter-scope/">Live demo</a>
-        <a class="btn" href="https://www.youtube.com/watch?v=wDUkUENrkrI">Video</a>
-        <a class="btn" href="https://devpost.com/software/specter-scope">Devpost</a>
-      </div>
     </div>
 
     <footer>
