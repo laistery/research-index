@@ -6,6 +6,8 @@
 
 This page is also available in [English](README.md).
 
+图文介绍页：https://laistery.github.io/research-index/
+
 ## 为什么要有这一页
 
 下面列出的文章都已经发表，可以在我的 [ORCID](https://orcid.org/0000-0002-0636-2243) 和各篇 DOI 上查到。我是这些文章的合作者，作者名单会完整写出。

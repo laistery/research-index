@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yi Quan — Research index</title>
+  <meta name="description" content="A public index of Yi Quan's published research and the work continued with Grok. Unpublished methods and results are not included.">
+  <link rel="canonical" href="https://laistery.github.io/research-index/">
+  <style>
+    :root {
+      --bg: #f3eee4;
+      --ink: #1c1916;
+      --muted: #5e584f;
+      --card: #fffdf8;
+      --line: #d7cfc2;
+      --accent: #243f63;
+      --accent-soft: #e7edf4;
+      --warm: #7a3e24;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 17px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, "Source Serif 4", Georgia, serif;
+    }
+    .wrap { width: min(920px, calc(100% - 40px)); margin: 0 auto; padding: 36px 0 72px; }
+    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 36px; }
+    .ident { font-family: "Segoe UI", "Helvetica Neue", sans-serif; }
+    .name { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; font-weight: 650; margin: 0 0 6px; }
+    .sub { margin: 0; color: var(--muted); font-size: 14px; letter-spacing: 0; text-transform: none; font-weight: 400; }
+    .orcid { color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+    .orcid:hover { border-bottom-color: var(--accent); }
+    .lang { display: flex; gap: 6px; font-family: "Segoe UI", "Helvetica Neue", sans-serif; font-size: 13px; }
+    .lang button {
+      background: transparent; border: 1px solid var(--line); color: var(--muted);
+      padding: 4px 10px; border-radius: 999px; cursor: pointer; font: inherit;
+    }
+    .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    h1 { font-size: 34px; line-height: 1.2; font-weight: 600; margin: 0 0 14px; letter-spacing: -0.02em; }
+    .lead { font-size: 19px; color: #2c2823; margin: 0 0 28px; max-width: 42em; }
+    h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-family: "Segoe UI", "Helvetica Neue", sans-serif; color: var(--muted); margin: 40px 0 14px; font-weight: 650; }
+    .arc {
+      display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: stretch;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+    }
+    .arc-box { padding: 14px 14px 16px; border-radius: 12px; background: #f7f2e9; }
+    .arc-box strong, .thread-hd, .paper, .cap, .meta, .wb span, footer, .lang, .ident, a.btn { font-family: "Segoe UI", "Helvetica Neue", sans-serif; }
+    .arc-box strong { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+    .arc-box p { margin: 0; font-size: 15px; color: #2c2823; }
+    .arc-box.mid { background: var(--accent-soft); }
+    .arrow { align-self: center; color: var(--muted); font-size: 22px; font-family: "Segoe UI", sans-serif; }
+    .threads { display: grid; gap: 16px; }
+    article.dir {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px 18px;
+    }
+    .thread-hd { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+    .thread-hd h3 { font-size: 22px; margin: 0; font-weight: 600; font-family: inherit; letter-spacing: -0.02em; }
+    .tag { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+    .papers { list-style: none; margin: 12px 0 0; padding: 0; }
+    .papers li { padding: 10px 0; border-top: 1px solid var(--line); }
+    .papers li:first-child { border-top: 0; padding-top: 0; }
+    .paper { font-size: 15px; line-height: 1.45; margin: 0; }
+    .paper a { color: var(--accent); text-decoration: none; }
+    .paper a:hover { text-decoration: underline; }
+    .meta { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+    .ongoing {
+      margin: 14px 0 0; padding: 12px 14px; background: var(--accent-soft); border-radius: 10px;
+    }
+    .ongoing p { margin: 0; font-size: 16px; }
+    .ongoing .k { font-family: "Segoe UI", "Helvetica Neue", sans-serif; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 650; display: block; margin-bottom: 4px; }
+    .wb {
+      display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+    }
+    .wb-hub {
+      width: 140px; height: 140px; border-radius: 50%;
+      background: var(--ink); color: var(--bg); display: grid; place-items: center; text-align: center;
+      font-family: "Segoe UI", "Helvetica Neue", sans-serif; font-size: 13px; font-weight: 650; letter-spacing: .04em; line-height: 1.3;
+    }
+    .wb-roles { display: flex; flex-wrap: wrap; gap: 8px; }
+    .wb-roles span {
+      border: 1px solid var(--line); background: #f7f2e9; border-radius: 999px; padding: 7px 12px; font-size: 13px;
+    }
+    .wb p { margin: 12px 0 0; grid-column: 1 / -1; color: #2c2823; }
+    .proj { display: grid; grid-template-columns: 1fr; gap: 14px; background: #161314; color: #f3efe8; border-radius: 16px; padding: 18px; }
+    .proj img { width: 100%; height: auto; border-radius: 8px; background: #0d0b0c; }
+    .proj-copy h3 { margin: 0 0 8px; font-size: 22px; }
+    .proj-copy p { margin: 0 0 12px; color: #d8d0c6; }
+    .cap { font-size: 12px; color: #b4aaa0; margin: 6px 0 0; }
+    a.btn { display: inline-block; margin-right: 10px; margin-top: 4px; color: #f3efe8; text-decoration: none; border-bottom: 1px solid #8a8078; font-size: 14px; }
+    a.btn:hover { border-bottom-color: #f3efe8; }
+    footer { margin-top: 40px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    footer a { color: var(--accent); }
+    .hidden { display: none !important; }
+    @media (max-width: 720px) {
+      .arc { grid-template-columns: 1fr; }
+      .arrow { transform: rotate(90deg); justify-self: center; }
+      .wb { grid-template-columns: 1fr; }
+      .wb-hub { width: 110px; height: 110px; }
+      h1 { font-size: 28px; }
+      header { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="ident">
+        <p class="name">Yi Quan</p>
+        <p class="sub"><a class="orcid" href="https://orcid.org/0000-0002-0636-2243">ORCID 0000-0002-0636-2243</a> · <a class="orcid" href="https://github.com/laistery/research-index">GitHub</a></p>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="btn-en" aria-pressed="true">English</button>
+        <button type="button" id="btn-zh" aria-pressed="false">中文</button>
+      </div>
+    </header>
+
+    <section data-lang="en">
+      <h1>Published work, and what I am continuing with Grok</h1>
+      <p class="lead">The papers below are already published and can be checked on ORCID and by DOI. I use Grok as a workbench to continue from some of that work. The new manuscripts are not public yet, so this page only says what those projects are about, not how they are done or what they found.</p>
+    </section>
+    <section data-lang="zh" class="hidden">
+      <h1>已发表的工作，以及我在 Grok 上接着做的事</h1>
+      <p class="lead">下面的文章都已经发表，可以在 ORCID 和 DOI 上查到。我把 Grok 当作工作台，顺着其中一部分成果继续往下做。新的文稿还没有公开，所以这里只说明这些课题是在做什么，不写做法和结果。</p>
+    </section>
+
+    <h2 data-lang="en">The line of work</h2>
+    <h2 data-lang="zh" class="hidden">工作是怎么接上的</h2>
+    <div class="arc" aria-hidden="false">
+      <div class="arc-box">
+        <strong data-lang="en">Published</strong>
+        <strong data-lang="zh" class="hidden">已发表</strong>
+        <p data-lang="en">Five journal articles, with DOIs, on my ORCID record.</p>
+        <p data-lang="zh" class="hidden">ORCID 上有五篇带 DOI 的期刊论文。</p>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="arc-box mid">
+        <strong data-lang="en">Workbench</strong>
+        <strong data-lang="zh" class="hidden">工作台</strong>
+        <p data-lang="en">Grok Bot, with specialized assistants, is where I continue the work.</p>
+        <p data-lang="zh" class="hidden">在 Grok Bot 上，用一组专责助手把工作接着往下做。</p>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="arc-box">
+        <strong data-lang="en">Ongoing</strong>
+        <strong data-lang="zh" class="hidden">进行中</strong>
+        <p data-lang="en">New questions in path planning and energy systems. Methods and results stay off this page until they are published.</p>
+        <p data-lang="zh" class="hidden">路径规划和能源系统上的新问题。方法与结果在发表前不放在这页。</p>
+      </div>
+    </div>
+
+    <h2 data-lang="en">Research</h2>
+    <h2 data-lang="zh" class="hidden">研究</h2>
+    <div class="threads">
+      <article class="dir">
+        <div class="thread-hd">
+          <h3 data-lang="en">Robot path planning</h3>
+          <h3 data-lang="zh" class="hidden">机器人路径规划</h3>
+          <span class="tag" data-lang="en">Published, then ongoing</span>
+          <span class="tag hidden" data-lang="zh">已发表，并在继续</span>
+        </div>
+        <ul class="papers">
+          <li>
+            <p class="paper"><a href="https://doi.org/10.1016/j.robot.2024.104834">Bidirectional artificial potential field-based ant colony optimization for robot path planning</a></p>
+            <span class="meta">Bo Fu, Yuming Chen, Yi Quan, Xilin Zhou, Chaoshun Li · Robotics and Autonomous Systems, 2025 · DOI 10.1016/j.robot.2024.104834</span>
+          </li>
+        </ul>
+        <div class="ongoing">
+          <span class="k" data-lang="en">Now, with Grok</span>
+          <span class="k hidden" data-lang="zh">现在在 Grok 上做的事</span>
+          <p data-lang="en">I am extending that path-planning work to multi-agent path finding: several agents planning routes in the same space, and staying out of each other’s way. The new method and results are not published.</p>
+          <p data-lang="zh" class="hidden">把已发表的路径规划，延伸到多智能体路径规划：多个智能体在同一空间里同时规划路线，并且互相避开。新的方法和结果还没有发表。</p>
+        </div>
+      </article>
+
+      <article class="dir">
+        <div class="thread-hd">
+          <h3 data-lang="en">Games and resource utilization in energy systems</h3>
+          <h3 data-lang="zh" class="hidden">能源系统中的博弈与资源利用</h3>
+          <span class="tag" data-lang="en">Published, then ongoing</span>
+          <span class="tag hidden" data-lang="zh">已发表，并在继续</span>
+        </div>
+        <ul class="papers">
+          <li>
+            <p class="paper"><a href="https://doi.org/10.3390/en18092396">Research on Resource Utilization of Bi-Level Non-Cooperative Game Systems Based on Unit Resource Return</a></p>
+            <span class="meta">Bo Fu, Peiwen Li, Yi Quan · Energies, 2025 · DOI 10.3390/en18092396</span>
+          </li>
+        </ul>
+        <div class="ongoing">
+          <span class="k" data-lang="en">Now, with Grok</span>
+          <span class="k hidden" data-lang="zh">现在在 Grok 上做的事</span>
+          <p data-lang="en">I am continuing from that bi-level game work into coordination and risk in energy systems, including virtual power plants and microgrids. The new manuscripts are not public yet.</p>
+          <p data-lang="zh" class="hidden">沿着这篇双层博弈的工作，继续做能源系统里的协调和风险问题，包括虚拟电厂和微网。新的文稿还没有公开。</p>
+        </div>
+      </article>
+
+      <article class="dir">
+        <div class="thread-hd">
+          <h3 data-lang="en">Signal decomposition and fault diagnosis</h3>
+          <h3 data-lang="zh" class="hidden">信号分解与故障诊断</h3>
+          <span class="tag" data-lang="en">Published</span>
+          <span class="tag hidden" data-lang="zh">已发表</span>
+        </div>
+        <ul class="papers">
+          <li>
+            <p class="paper"><a href="https://doi.org/10.1016/j.dsp.2026.106423">A PSO based spline-kernelled chirp mode decomposition approach</a></p>
+            <span class="meta">Bo Fu, Ziming Xu, Yi Quan, Chaoshun Li, Xilin Zhao, Haiyan Zhao, Rongchuan Wu · Digital Signal Processing, 2026 · DOI 10.1016/j.dsp.2026.106423</span>
+          </li>
+          <li>
+            <p class="paper"><a href="https://doi.org/10.1016/j.measurement.2025.117743">Accurate decomposition of complex multi-component nonstationary signals of rotating machinery: A novel polynomial chirp mode decomposition approach</a></p>
+            <span class="meta">Bo Fu, Rongchuan Wu, Yi Quan, Chaoshun Li, Xilin Zhao · Measurement, 2025 · DOI 10.1016/j.measurement.2025.117743</span>
+          </li>
+          <li>
+            <p class="paper"><a href="https://doi.org/10.1088/1361-6501/adc324">A cross domain processing deep transfer learning network for rotating machinery fault diagnosis</a></p>
+            <span class="meta">Bo Fu, Li Xu, Yi Quan, Chaoshun Li, Xilin Zhao, Yuxiang Zhu · Measurement Science and Technology, 2025 · DOI 10.1088/1361-6501/adc324</span>
+          </li>
+        </ul>
+      </article>
+    </div>
+
+    <h2 data-lang="en">How I use Grok</h2>
+    <h2 data-lang="zh" class="hidden">我怎样用 Grok</h2>
+    <div class="wb">
+      <div class="wb-hub" data-lang="en">Main<br>assistant</div>
+      <div class="wb-hub hidden" data-lang="zh">主助手</div>
+      <div class="wb-roles">
+        <span data-lang="en">Researcher</span>
+        <span data-lang="zh" class="hidden">研究助手</span>
+        <span data-lang="en">Project assistants</span>
+        <span data-lang="zh" class="hidden">课题专责助手</span>
+        <span data-lang="en">Hackathon / engineering</span>
+        <span data-lang="zh" class="hidden">黑客松 / 工程</span>
+        <span data-lang="en">Misc</span>
+        <span data-lang="zh" class="hidden">杂活</span>
+        <span data-lang="en">Memory steward</span>
+        <span data-lang="zh" class="hidden">记忆管家</span>
+      </div>
+      <p data-lang="en">A main assistant routes work to specialized assistants, so each unpublished project stays in its own thread. Longer investigations go to a research assistant and come back when the next step is due. Grok Bot is the workbench and coordination layer; it does not mean every result was produced by Grok alone. A short note on this method is in the <a href="https://github.com/laistery/research-index/blob/main/workflow.md">repository</a>.</p>
+      <p data-lang="zh" class="hidden">主助手把活分给专责助手，尚未发表的课题各走各的线。比较长的研究交给研究助手，做完一段再回来安排下一步。Grok Bot 是工作台和编排层，并不等于所有结果都由 Grok 单独做完。更完整的说明在<a href="https://github.com/laistery/research-index/blob/main/workflow.zh.md">仓库里</a>。</p>
+    </div>
+
+    <h2 data-lang="en">A shipped engineering project</h2>
+    <h2 data-lang="zh" class="hidden">已经交付的工程作品</h2>
+    <div class="proj">
+      <div>
+        <img src="img/small.png" alt="Specter Scope character faces for idle, busy, shaky, storm, stalled, and offline states, each with a quota bar." width="960" height="180">
+        <p class="cap" data-lang="en">Status faces from Specter Scope, a shipped desktop project.</p>
+        <p class="cap hidden" data-lang="zh">Specter Scope 已交付桌面项目中的状态表情。</p>
+      </div>
+      <div class="proj-copy">
+        <h3>Specter Scope</h3>
+        <p data-lang="en">A see-through, always-on-top desktop costume whose face shows how a local AI gateway is doing. It was built with Kiro, not with Grok. I include it here as public engineering work, not as something made in Grok.</p>
+        <p data-lang="zh" class="hidden">一个全透明、始终置顶的桌面角色，用表情显示本地 AI 网关的状态。它是用 Kiro 做的，不是用 Grok 做的。放在这里是作为已经公开的工程作品，不是作为用 Grok 做出来的例子。</p>
+        <a class="btn" href="https://github.com/laistery/specter-scope">GitHub</a>
+        <a class="btn" href="https://laistery.github.io/specter-scope/">Live demo</a>
+        <a class="btn" href="https://www.youtube.com/watch?v=wDUkUENrkrI">Video</a>
+        <a class="btn" href="https://devpost.com/software/specter-scope">Devpost</a>
+      </div>
+    </div>
+
+    <footer>
+      <p data-lang="en">This page is an index. Paper copyrights remain with the publishers. Unpublished methods, data, and results are not included. Source: <a href="https://github.com/laistery/research-index">github.com/laistery/research-index</a>.</p>
+      <p data-lang="zh" class="hidden">这是一份索引。论文版权仍归出版方。未发表的方法、数据和结果不在本页。源文件：<a href="https://github.com/laistery/research-index">github.com/laistery/research-index</a>。</p>
+    </footer>
+  </div>
+  <script>
+    const buttons = { en: document.getElementById("btn-en"), zh: document.getElementById("btn-zh") };
+    function setLang(lang) {
+      const other = lang === "en" ? "zh" : "en";
+      document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+      document.querySelectorAll("[data-lang]").forEach(el => {
+        el.classList.toggle("hidden", el.getAttribute("data-lang") !== lang);
+      });
+      buttons.en.setAttribute("aria-pressed", String(lang === "en"));
+      buttons.zh.setAttribute("aria-pressed", String(lang === "zh"));
+      try { localStorage.setItem("research-index-lang", lang); } catch (e) {}
+    }
+    buttons.en.addEventListener("click", () => setLang("en"));
+    buttons.zh.addEventListener("click", () => setLang("zh"));
+    const saved = (() => { try { return localStorage.getItem("research-index-lang"); } catch (e) { return null; } })();
+    if (saved === "zh" || (!saved && (navigator.language || "").toLowerCase().startsWith("zh"))) setLang("zh");
+  </script>
+</body>
+</html>

@@ -6,6 +6,8 @@ This repository is a public index of my published research and of the work I am 
 
 A [中文版](README.zh.md) of this page is also available.
 
+A visual overview is at https://laistery.github.io/research-index/.
+
 ## Why this page exists
 
 The papers listed below are already published. They can be checked on my [ORCID record](https://orcid.org/0000-0002-0636-2243) and through their DOIs. I am a co-author on each of them; the full author lists are given with the citations.
